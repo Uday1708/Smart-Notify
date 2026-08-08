@@ -1,0 +1,10 @@
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/security/JwtAuthenticationFilter.java
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/config/RateLimitErrorFilter.java
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/config/CorsConfig.java
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/config/RateLimitConfig.java
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/dto/AuthRequest.java
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/security/JwtUtils.java
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/controller/AuthController.java
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/ApiGatewayApplication.java
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/config/SecurityConfig.java
+/Users/udaypersonal/Downloads/NDS/smartnotify/api-gateway/src/main/java/com/smartnotify/gateway/dto/AuthResponse.java

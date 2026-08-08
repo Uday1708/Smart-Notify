@@ -1,0 +1,81 @@
+services:
+
+  redis:
+    image: redis:7-alpine
+    container_name: smartnotify-redis-1
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: smartnotify-zookeeper-1
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    restart: unless-stopped
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: smartnotify-kafka-1
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    healthcheck:
+      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    container_name: smartnotify-api-gateway-1
+    ports:
+      - "8080:8080"
+    depends_on:
+      redis:
+        condition: service_started
+      kafka:
+        condition: service_healthy
+    environment:
+      - JWT_SECRET=SmartNotifySecretKey2024XYZ987654321ABC
+      - REDIS_HOST=redis
+    restart: unless-stopped
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: notification-service/Dockerfile
+    container_name: smartnotify-notification-service-1
+    ports:
+      - "8081:8081"
+    depends_on:
+      redis:
+        condition: service_started
+      kafka:
+        condition: service_healthy
+    environment:
+      - DB_HOST=host.docker.internal
+      - DB_PORT=1521
+      - DB_SERVICE=FREEPDB1
+      - DB_USER=SYSTEM
+      - DB_PASS=Oracle123
+      - REDIS_HOST=redis
+      - KAFKA_BOOTSTRAP=kafka:9092
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
